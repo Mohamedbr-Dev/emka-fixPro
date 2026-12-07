@@ -1,0 +1,137 @@
+{
+  "back": {
+    "fr": "Retour",
+    "en": "Back",
+    "ar": "رجوع"
+  },
+  "retry": {
+    "fr": "Réessayer",
+    "en": "Try again",
+    "ar": "إعادة المحاولة"
+  },
+  "home": {
+    "fr": "Accueil",
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  "more": {
+    "fr": "Plus",
+    "en": "More",
+    "ar": "المزيد"
+  },
+  "server": {
+    "fr": "Serveur",
+    "en": "Server",
+    "ar": "الخادم"
+  },
+  "server_hint": {
+    "fr": "Adresse du serveur Emka. Laissez vide pour l'adresse par défaut. En changer vous déconnecte.",
+    "en": "Address of the Emka server. Leave empty for the default one. Changing it logs you out.",
+    "ar": "عنوان خادم Emka. اتركه فارغًا للعنوان الافتراضي. تغييره يسجّل خروجك."
+  },
+  "choose": {
+    "fr": "Choisir",
+    "en": "Choose",
+    "ar": "اختيار"
+  },
+  "camera": {
+    "fr": "Prendre une photo",
+    "en": "Take a photo",
+    "ar": "التقاط صورة"
+  },
+  "gallery": {
+    "fr": "Choisir dans la galerie",
+    "en": "Choose from the gallery",
+    "ar": "اختيار من المعرض"
+  },
+  "camera_refused": {
+    "fr": "Autorisez l'appareil photo dans les réglages du téléphone.",
+    "en": "Allow the camera in the phone's settings.",
+    "ar": "اسمح باستخدام الكاميرا من إعدادات الهاتف."
+  },
+  "no_photo": {
+    "fr": "Ce serveur ne conserve pas les photos.",
+    "en": "This server does not keep photos.",
+    "ar": "هذا الخادم لا يحتفظ بالصور."
+  },
+  "see_problem": {
+    "fr": "Voir la panne",
+    "en": "See the failure",
+    "ar": "عرض العطل"
+  },
+  "new_report": {
+    "fr": "Signaler une autre panne",
+    "en": "Report another failure",
+    "ar": "التبليغ عن عطل آخر"
+  },
+  "all_day": {
+    "fr": "Toutes",
+    "en": "All",
+    "ar": "الكل"
+  },
+  "mine": {
+    "fr": "Les miennes",
+    "en": "Mine",
+    "ar": "مهامي"
+  },
+  "done_tasks": {
+    "fr": "Terminées",
+    "en": "Done",
+    "ar": "المنجزة"
+  },
+  "change_status": {
+    "fr": "Changer le statut",
+    "en": "Change the status",
+    "ar": "تغيير الحالة"
+  },
+  "assign": {
+    "fr": "Affecter à",
+    "en": "Assign to",
+    "ar": "إسناد إلى"
+  },
+  "live_note": {
+    "fr": "Les notifications arrivent en direct quand l'application est ouverte.",
+    "en": "Notifications arrive live while the app is open.",
+    "ar": "تصل الإشعارات مباشرة عندما يكون التطبيق مفتوحًا."
+  },
+  "pieces": {
+    "fr": "Pièces",
+    "en": "Parts",
+    "ar": "القطع"
+  },
+  "version": {
+    "fr": "Version",
+    "en": "Version",
+    "ar": "الإصدار"
+  },
+  "session_unreachable": {
+    "fr": "Le serveur ne répond pas. Vérifiez votre connexion.",
+    "en": "The server is not answering. Check your connection.",
+    "ar": "الخادم لا يستجيب. تحقق من اتصالك."
+  },
+  "reporter": {
+    "fr": "Signalée par",
+    "en": "Reported by",
+    "ar": "بلّغ عنه"
+  },
+  "share": {
+    "fr": "Partager",
+    "en": "Share",
+    "ar": "مشاركة"
+  },
+  "required": {
+    "fr": "Champ obligatoire.",
+    "en": "Required.",
+    "ar": "حقل مطلوب."
+  },
+  "workspace": {
+    "fr": "Espace de travail",
+    "en": "Workspace",
+    "ar": "مساحة العمل"
+  },
+  "account": {
+    "fr": "Compte",
+    "en": "Account",
+    "ar": "الحساب"
+  }
+}

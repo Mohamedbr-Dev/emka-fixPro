@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "Emka FixPro",
+    "slug": "emka-fixpro",
+    "version": "1.3.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.emka.fixpro",
+      "infoPlist": {}
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0b141b",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.emka.fixpro",
+      "versionCode": 4
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-localization",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Emka FixPro utilise l'appareil photo pour joindre des photos aux pannes.",
+          "photosPermission": "Emka FixPro utilise vos photos pour les joindre aux pannes.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "scheme": "emkafixpro",
+    "extra": {
+      "eas": {
+        "projectId": "08e7645d-9ff7-4ac3-a4eb-503132119884"
+      }
+    },
+    "owner": "medbr11"
+  }
+}

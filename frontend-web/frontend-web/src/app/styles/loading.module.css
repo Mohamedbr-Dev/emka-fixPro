@@ -1,0 +1,14 @@
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  color: var(--accent);
+}
+
+.loading svg {
+  animation: turn 3s linear infinite;
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}

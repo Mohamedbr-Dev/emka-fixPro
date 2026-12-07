@@ -1,0 +1,169 @@
+services:
+
+  # ─────────────────────────────────────────
+  # PostgreSQL — Django database
+  # ─────────────────────────────────────────
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-med}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_NAME:-emdb}
+    volumes:
+      - django_postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-med} -d ${DB_NAME:-emdb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # ─────────────────────────────────────────
+  # Redis — Channels / Celery / Cache
+  # ─────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data                # FIX: persist Redis data
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ─────────────────────────────────────────
+  # Django Backend (Daphne ASGI)
+  # ─────────────────────────────────────────
+  django:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379
+      USE_SQLITE: "False"
+      AI_SERVICE_URL: http://fastapi:8001
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY in .env}
+      DEMO_LOGIN: ${DEMO_LOGIN:-False}
+    volumes:
+      - media_data:/app/media
+      - static_data:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app-network
+    healthcheck:
+      # FIX: curl is now installed in the image
+      test: ["CMD-SHELL", "curl -fs http://localhost:8000/admin/login/ -o /dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 180s       # migrations + numba JIT
+
+  # ─────────────────────────────────────────
+  # Celery Worker
+  # ─────────────────────────────────────────
+  celery:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: celery -A backend worker --loglevel=info
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      REDIS_URL: redis://redis:6379
+      USE_SQLITE: "False"
+      AI_SERVICE_URL: http://fastapi:8001
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY in .env}
+    volumes:
+      - media_data:/app/media
+    depends_on:
+      django:                          # it runs the migrations
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - app-network
+
+  # ─────────────────────────────────────────
+  # AI analysis service — internal, stateless: a hosted model when LLM_API_KEY
+  # is set (any OpenAI-compatible API), else Ollama on the host
+  # ─────────────────────────────────────────
+  fastapi:
+    build:
+      context: ./backend/models
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?set JWT_SIGNING_KEY in .env}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # already defined on Docker Desktop, needed on Linux
+    networks:
+      - app-network
+
+  # ─────────────────────────────────────────
+  # Next.js Frontend
+  # ─────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend-web/frontend-web
+      dockerfile: Dockerfile
+      args:
+        # Same-origin relative paths; browser -> nginx -> django.
+        NEXT_PUBLIC_API_BASE_URL: /django
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: /django
+    depends_on:
+      - django
+    networks:
+      - app-network
+
+  # ─────────────────────────────────────────
+  # Nginx — Reverse Proxy
+  # ─────────────────────────────────────────
+  nginx:
+    build: ./nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"          # FIX: was "88:88" but nginx.conf listens on port 80
+    volumes:
+      - static_data:/app/staticfiles:ro
+      - media_data:/app/media:ro
+    depends_on:
+      - django
+      - frontend
+    networks:
+      - app-network
+
+volumes:
+  django_postgres_data:
+  redis_data:
+  media_data:
+  static_data:
+
+networks:
+  app-network:
+    driver: bridge

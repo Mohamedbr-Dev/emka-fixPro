@@ -1,0 +1,19 @@
+# For deploy/Dockerfile, built from the repository root.
+.git
+.github
+.claude
+**/node_modules
+**/.next
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*
+myenv
+backend/venv
+backend/myenv
+backend/media
+backend/staticfiles
+backend/db.sqlite3
+backend/*.log
+frontend_mobile
+nginx

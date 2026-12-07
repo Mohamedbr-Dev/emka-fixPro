@@ -1,0 +1,58 @@
+[
+  {
+    "ai_analysis": "Une fuite d'huile du vérin principal provoque une chute de pression (180 → 120 bars) et empêche la formation correcte de la pièce. La perte de pression indique une perte d’énergie hydraulique, ce qui arrête le cycle de pressage.",
+    "ai_recommendations": "1. Appuyer immédiatement sur l'arrêt d'urgence et rester à distance du poste.\n2. Observer les alarmes et la valeur de pression affichée, puis consigner ces informations.\n3. Attendre que le système se dépressurise complètement avant d’intervenir.\n4. Informer le service maintenance en précisant la localisation de la fuite et la perte de pression.\n5. Ne pas toucher le vérin, les valves ou les conduites tant que le technicien n’est pas présent.",
+    "ai_estimated_time": "1 à 2 heures",
+    "ai_potential_causes": [
+      "Joint du vérin principal usé ou endommagé",
+      "Fuite sur un raccord ou un tuyau du circuit hydraulique",
+      "Soupape de régulation ou de sécurité défectueuse",
+      "Contamination de l’huile entraînant une usure prématurée"
+    ],
+    "ai_severity": "high",
+    "ai_required_tools": [
+      "Clé à cliquet et jeu de clés plates",
+      "Manomètre hydraulique",
+      "Jeu de tournevis (plat et cruciforme)",
+      "Kit de purge d’huile (si nécessaire)",
+      "Gants de protection et lunettes de sécurité"
+    ]
+  },
+  {
+    "ai_analysis": "Le moteur du convoyeur chauffe rapidement, déclenchant le relais thermique qui coupe l’alimentation toutes les dix minutes. Cela indique une surcharge ou un problème de refroidissement du moteur, entraînant un arrêt fréquent et une perte de production.",
+    "ai_recommendations": "1. Appuyer immédiatement sur l'arrêt d'urgence.\n2. Noter les valeurs affichées (courant, température, alarmes) et les communiquer.\n3. S'assurer que la zone autour du convoyeur est dégagée et que personne ne s’en approche.\n4. Attendre que le moteur refroidisse avant toute intervention.\n5. Contacter le service maintenance en transmettant les observations recueillies.",
+    "ai_estimated_time": "1-2 heures",
+    "ai_potential_causes": [
+      "Défaut de ventilation ou obstruction du système de refroidissement du moteur",
+      "Charge excessive ou bande usée provoquant un couple trop élevé",
+      "Défaillance du relais thermique ou du capteur de température",
+      "Alimentation électrique anormale (courant excessif)"
+    ],
+    "ai_severity": "high",
+    "ai_required_tools": [
+      "Multimètre",
+      "Caméra thermique",
+      "Clé à cliquet",
+      "Tournevis"
+    ]
+  },
+  {
+    "ai_analysis": "Le défaut de suivi sur l'axe 3 en extension complète indique une perte de référence de position ou une surcharge mécanique du joint d’articulation, ce qui empêche le contrôleur de suivre la consigne de mouvement.",
+    "ai_recommendations": "1. Appuyer sur l’arrêt d’urgence et attendre que le robot soit complètement arrêté.\n2. Noter le code d’erreur affiché et le message d’alarme sur l’écran.\n3. Vérifier visuellement, depuis l’extérieur, s’il y a un obstacle ou un contact du bras avec le garde‑corps.\n4. Communiquer les informations relevées au technicien de maintenance.\n5. Ne pas tenter de redémarrer le robot tant que le technicien n’a pas effectué les vérifications nécessaires.",
+    "ai_estimated_time": "30‑45 minutes",
+    "ai_potential_causes": [
+      "Capteur d'encodeur de l'axe 3 défectueux",
+      "Câblage ou connecteur du capteur endommagé",
+      "Surcharge mécanique ou collision du bras en extension",
+      "Problème de servomoteur ou d'entraînement de l'axe 3"
+    ],
+    "ai_severity": "high",
+    "ai_required_tools": [
+      "Multimètre",
+      "Oscilloscope (si disponible)",
+      "Clé à cliquet",
+      "Tournevis cruciforme",
+      "Manuel du robot RB-02"
+    ]
+  }
+]

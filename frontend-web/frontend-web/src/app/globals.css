@@ -1,0 +1,226 @@
+/*
+ * Design tokens. A colour meant for text always comes with the background it is
+ * readable on: --text/--text-muted on --bg, --surface and --surface-2;
+ * --on-accent on --accent; each status colour on its own -soft background.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f2f5f8;
+  --surface: #ffffff;
+  --surface-2: #edf1f5;
+  --border: #d5dee6;
+  --border-strong: #8b9bab;
+  --text: #14202b;
+  --text-muted: #52626f;
+  --accent: #1f6899;
+  --accent-hover: #174f75;
+  --on-accent: #ffffff;
+  --accent-soft: #e1eef7;
+  --accent-text: #1a5a86;
+  --danger: #b3261e;
+  --danger-hover: #8f1d17;
+  --danger-soft: #fbe9e7;
+  --warn: #855300;
+  --warn-soft: #fdf0d5;
+  --ok: #1b6b3a;
+  --ok-soft: #e2f3e8;
+  --neutral-soft: #e6ebf0;
+  --chart: #2a78b0;
+  --chart-grid: #dde4ea;
+  --backdrop: rgba(13, 22, 30, 0.5);
+  --shadow: 0 1px 2px rgba(20, 32, 43, 0.06), 0 4px 16px rgba(20, 32, 43, 0.06);
+  --shadow-lg: 0 12px 40px rgba(20, 32, 43, 0.2);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --sidebar: 248px;
+  --topbar: 60px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", "Noto Sans Arabic", Arial, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1318;
+  --surface: #161d24;
+  --surface-2: #1f2831;
+  --border: #2c3742;
+  --border-strong: #64748a;
+  --text: #e9eef3;
+  --text-muted: #a3b1be;
+  --accent: #5cb1ea;
+  --accent-hover: #84c5f1;
+  --on-accent: #06151f;
+  --accent-soft: #16303f;
+  --accent-text: #86c6f0;
+  --danger: #ff8f86;
+  --danger-hover: #ffb0a9;
+  --danger-soft: #3c1b1a;
+  --warn: #f3bd5c;
+  --warn-soft: #38290f;
+  --ok: #6fd196;
+  --ok-soft: #14321f;
+  --neutral-soft: #25303a;
+  --chart: #5aa7dc;
+  --chart-grid: #26313b;
+  --backdrop: rgba(0, 0, 0, 0.65);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3, h4, p, ul, dl, dd, figure {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.15s;
+}
+
+input:not([type="checkbox"], [type="radio"], [type="file"]):hover, select:hover, textarea:hover {
+  border-color: var(--accent);
+}
+
+input[type="checkbox"], input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--danger) !important;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+input:disabled, select:disabled, textarea:disabled {
+  opacity: 0.6;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Paper is white whatever the theme: browsers do not print backgrounds. */
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #f2f5f8;
+    --surface: #ffffff;
+    --surface-2: #edf1f5;
+    --border: #d5dee6;
+    --border-strong: #8b9bab;
+    --text: #14202b;
+    --text-muted: #52626f;
+    --accent: #1f6899;
+    --accent-hover: #174f75;
+    --on-accent: #ffffff;
+    --accent-soft: #e1eef7;
+    --accent-text: #1a5a86;
+    --danger: #b3261e;
+    --danger-hover: #8f1d17;
+    --danger-soft: #fbe9e7;
+    --warn: #855300;
+    --warn-soft: #fdf0d5;
+    --ok: #1b6b3a;
+    --ok-soft: #e2f3e8;
+    --neutral-soft: #e6ebf0;
+    --chart: #2a78b0;
+    --chart-grid: #dde4ea;
+    --backdrop: rgba(13, 22, 30, 0.5);
+    --shadow: 0 1px 2px rgba(20, 32, 43, 0.06), 0 4px 16px rgba(20, 32, 43, 0.06);
+    --shadow-lg: 0 12px 40px rgba(20, 32, 43, 0.2);
+  }
+
+  html, body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,26 @@
+# Gitignore for React Native
+frontend_mobile/*/node_modules/
+frontend_mobile/android/build/
+frontend_mobile/android/app/build/
+frontend_mobile/ios/build/
+frontend_mobile/.expo/
+*.log
+node_modules/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+!.env.example
+!.xcode.env
+
+# Local environments and data
+myenv/
+venv/
+db.sqlite3
+*.tsbuildinfo
+.claude/
+
+# Files uploaded by users
+backend/media/

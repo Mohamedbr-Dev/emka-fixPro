@@ -1,0 +1,167 @@
+.figure {
+  position: relative;
+  margin: 0;
+}
+
+.plot {
+  position: relative;
+  height: 190px;
+  margin-block: 10px 0;
+  margin-inline-start: 46px;
+}
+
+.gridline {
+  position: absolute;
+  inset-inline: 0;
+  border-block-end: 1px solid var(--chart-grid);
+}
+
+.gridline i {
+  position: absolute;
+  inset-inline-end: 100%;
+  inset-block-end: 0;
+  margin-inline-end: 8px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateY(50%);
+}
+
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.slot {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.column {
+  width: min(28px, 60%);
+  min-height: 1px;
+  border-radius: 4px 4px 0 0;
+  background: var(--chart);
+}
+
+.slot:hover .column {
+  background: var(--accent-hover);
+}
+
+.tooltip {
+  position: absolute;
+  inset-block-start: 0;
+  z-index: 2;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot:hover .tooltip {
+  opacity: 1;
+}
+
+.labels {
+  display: flex;
+  margin-block-start: 8px;
+  margin-inline-start: 46px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+
+.labels span {
+  flex: 1;
+  text-align: center;
+}
+
+.lineArea {
+  position: absolute;
+  inset: 0;
+}
+
+.lineArea svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lineArea polyline {
+  fill: none;
+  stroke: var(--chart);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.hit {
+  position: absolute;
+  inset-block: 0;
+  transform: translateX(-50%);
+}
+
+.dot {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--chart);
+  transform: translate(-50%, -50%);
+}
+
+.hit:hover .dot {
+  background: var(--accent-hover);
+}
+
+.pointLabel {
+  position: absolute;
+  left: 50%;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.bars {
+  display: grid;
+  gap: 12px;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: minmax(84px, 30%) 1fr 2.5ch;
+  align-items: center;
+  gap: 12px;
+}
+
+.bars b {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.track {
+  height: 14px;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  background: var(--chart);
+}

@@ -1,0 +1,17 @@
+# One small server (512 MB): no Redis, no image processing, no SMS.
+# Same versions as requirements.txt, plus the analysis service.
+Django==5.2.1
+djangorestframework==3.16.0
+djangorestframework-simplejwt==5.5.0
+django-cors-headers==4.7.0
+daphne==4.2.0
+channels==4.2.2
+celery==5.5.2
+psycopg2-binary==2.9.10
+python-dotenv==1.1.0
+Pillow==11.2.1
+requests==2.32.3
+PyJWT==2.9.0
+cryptography==45.0.2
+fastapi==0.115.12
+uvicorn==0.34.2

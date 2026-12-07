@@ -1,0 +1,130 @@
+/* Always dark, whatever the theme. */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  min-height: 100dvh;
+  padding: 24px clamp(20px, 6vw, 96px) 40px;
+  background: #0b141b;
+  color: #f2f6fa;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  width: 140px;
+}
+
+.top button {
+  border-color: #3a4c5c;
+  background: transparent;
+  color: #d3dde6;
+}
+
+.top button:hover {
+  color: #fff;
+}
+
+.top button[aria-pressed="true"] {
+  border-color: #f2f6fa;
+  background: #f2f6fa;
+  color: #0b141b;
+}
+
+.hero {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: center;
+  gap: 40px clamp(32px, 6vw, 96px);
+}
+
+.pitch {
+  display: grid;
+  gap: 20px;
+  max-width: 640px;
+}
+
+.pitch h1 {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .pitch h1 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+.pitch p {
+  max-width: 56ch;
+  color: #c3d0db;
+  font-size: 1.13rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 8px;
+}
+
+.buttons .cta {
+  min-height: 48px;
+  padding-inline: 26px;
+  border-color: transparent;
+  background: #5cb1ea;
+  color: #06151f;
+}
+
+.buttons .cta:hover {
+  background: #84c5f1;
+}
+
+.buttons .second {
+  border-color: #64788a;
+  background: transparent;
+  color: #f2f6fa;
+}
+
+.buttons .second:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px 40px;
+  padding-block-start: 28px;
+  border-block-start: 1px solid #22313d;
+}
+
+.features article {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.features svg {
+  color: #5cb1ea;
+}
+
+.features h2 {
+  font-size: 1.05rem;
+}
+
+.features p {
+  color: #b5c4d0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,41 @@
+# The whole application on Render's free plan (deploy/Dockerfile); the database is on Neon.
+# Values marked `sync: false` are asked for when the service is created.
+services:
+  - type: web
+    name: emka-fixpro-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerContext: .
+    dockerfilePath: ./deploy/Dockerfile
+    healthCheckPath: /healthz # nginx alone: Render checks every few seconds, and Neon must be able to sleep
+    autoDeploy: false
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: JWT_SIGNING_KEY
+        generateValue: true
+      - key: DATABASE_URL # from Neon
+        sync: false
+      - key: LLM_API_KEY # from Groq
+        sync: false
+      - key: ADMIN_EMAIL # your own Admin account, created at start
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGIN # the web app on Vercel, e.g. https://emka-fixpro.vercel.app
+        sync: false
+      - key: WEB_PROXY_SECRET # the same value as on Vercel
+        sync: false
+      - key: AUTH_COOKIE_SECURE
+        value: "True"
+      - key: DEMO_LOGIN
+        value: "True"
+      - key: DEMO_RESET # erases the work data at every start: demo server only
+        value: "True"
+      - key: OLLAMA_URL
+        value: ""
+      # Render's proxies and nginx add their own addresses after the visitor's
+      # (measured live: with 2, every direct visitor shared the same limits).
+      - key: NUM_PROXIES
+        value: "3"

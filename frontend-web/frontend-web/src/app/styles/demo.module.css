@@ -1,0 +1,62 @@
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-align: start;
+}
+
+.role:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.role:disabled {
+  opacity: 0.6;
+}
+
+.role > :first-child {
+  flex: none;
+  color: var(--accent-text);
+}
+
+.role > :last-child {
+  display: grid;
+}
+
+.role small {
+  color: var(--text-muted);
+}
+
+/* in the app */
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 16px;
+  padding: 8px 24px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.93rem;
+}
+
+.banner button {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+}

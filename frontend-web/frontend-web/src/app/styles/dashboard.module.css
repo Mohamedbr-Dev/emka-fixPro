@@ -1,0 +1,178 @@
+.error {
+  margin-block-end: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpis {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.kpi {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 16px 18px;
+}
+
+.kpi h2 {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.value {
+  font-size: 1.9rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.value small {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.trend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.trend span {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.good { color: var(--ok); }
+.bad { color: var(--danger); }
+
+.wide {
+  grid-column: span 2;
+}
+
+.problems {
+  display: grid;
+  margin-inline: -10px;
+}
+
+.problems li + li {
+  border-block-start: 1px solid var(--border);
+}
+
+.problems button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 10px;
+  border: 0;
+  background: none;
+  text-align: start;
+}
+
+.problems button:hover {
+  background: var(--surface-2);
+}
+
+.problemText {
+  display: grid;
+  min-width: 0;
+}
+
+.problemText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badges {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.states {
+  display: grid;
+  gap: 14px;
+}
+
+.states li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.states b {
+  font-size: 1.4rem;
+}
+
+.calm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.alerts {
+  display: grid;
+  gap: 12px;
+}
+
+.alerts li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.alertIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 1150px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  .problems button {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .problemText {
+    max-width: 100%;
+  }
+}

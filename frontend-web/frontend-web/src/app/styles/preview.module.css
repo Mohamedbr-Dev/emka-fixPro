@@ -1,0 +1,80 @@
+.preview {
+  width: min(400px, 100%);
+}
+
+.card {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #2f4254;
+  border-radius: 16px;
+  background: #142029;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  color: #e9eef3;
+}
+
+.machine {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.machine > :last-child {
+  display: grid;
+}
+
+.machine small, .facts {
+  color: #a9bac8;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #1e303d;
+  color: #86c6f0;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-size: 0.92rem;
+}
+
+/* this card is dark in both themes */
+.facts > :first-child {
+  background: #3c1b1a;
+  color: #ff8f86;
+}
+
+.facts > :last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.diagnosis {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #16303f;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #86c6f0;
+  font-weight: 650;
+}
+
+.diagnosis ol {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding-inline-start: 20px;
+}
