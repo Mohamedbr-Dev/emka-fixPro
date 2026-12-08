@@ -9,6 +9,8 @@ January – June 2025.
 **Live demo:** https://emka-fixpro.vercel.app — demo accounts open without a password;
 the demo data is reset every night.
 
+![Emka FixPro home page](docs/home.png)
+
 ## What it does
 
 | Role | What they do |
